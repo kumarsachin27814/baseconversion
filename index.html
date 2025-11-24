@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base Converter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Premium Gradient Animated Background */
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg, #141e30, #243b55, #0f2027, #203a43);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* Container */
+.container{
+    width:350px;
+    padding:25px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius:18px;
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* Heading */
+.container h2{
+    text-align:center;
+    margin-bottom:15px;
+    font-size:26px;
+    font-weight:600;
+}
+
+/* Labels */
+label{
+    display:block;
+    margin:12px 0 6px;
+    font-size:15px;
+}
+
+/* Inputs */
+input, select{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    margin-bottom:8px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    font-size:15px;
+    backdrop-filter: blur(4px);
+}
+
+select option{
+    color:black; /* Visible dropdown */
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    background:#ffb300;
+    color:black;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ffcc33;
+    transform:scale(1.03);
+}
+
+/* Result Box */
+.result-box input{
+    margin-top:6px;
+    font-weight:bold;
+    background:rgba(255,255,255,0.3);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Base Converter</h2>
+
+    <label>Enter Number</label>
+    <input type="text" id="d1" placeholder="Type a number...">
+
+    <label>From</label>
+    <select id="from">
+        <option value="d">Decimal</option>
+        <option value="b">Binary</option>
+        <option value="o">Octal</option>
+        <option value="h">Hexadecimal</option>
+    </select>
+
+    <label>To</label>
+    <select id="to">
+        <option value="d">Decimal</option>
+        <option value="b">Binary</option>
+        <option value="o">Octal</option>
+        <option value="h">Hexadecimal</option>
+    </select>
+
+    <button onclick="convert()">Convert</button>
+
+    <div class="result-box">
+        <label>Result</label>
+        <input type="text" id="res" readonly>
+    </div>
+</div>
+
+    <script>
+      function convert() {
+        let num = document.getElementById("d1").value.trim(); // trim method used for remove space  left and right
+        let userformipt = document.getElementById("from").value;
+        let usertoipt = document.getElementById("to").value;
+        //  alert("frominout="+userformipt)
+        //  alert("frominou="+usertoipt)
+        let result;
+        let dec_num;
+        if (userformipt === "b") {
+          dec_num = parseInt(num, 2);
+        } else if (userformipt == "d") {
+          dec_num = parseInt(num, 10);
+        } else if (userformipt == "o") {
+          dec_num = parseInt(num, 8);
+        } else {
+          dec_num = parseInt(num, 16);
+        }
+
+        if (usertoipt === "b") {
+          result = dec_num.toString(2);
+        } else if (usertoipt === "d") {
+          result = dec_num.toString(10);
+        } else if (usertoipt === "o") {
+          result = dec_num.toString(8);
+        } else {
+          result = dec_num.toString(16);
+        }
+        document.getElementById("res").value = result;
+      }
+    </script>
+  </body>
+</html>
